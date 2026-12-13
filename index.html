@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Entre Milhões de Estrelas, Eu Escolheria Você ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Great+Vibes&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #0a0a1a;
+      --deep-blue: #0d1b2a;
+      --mid-blue: #1b263b;
+      --gold: #d4af37;
+      --gold-light: #e8c96a;
+      --pearl: #f0ead6;
+      --cream: #faf5e8;
+      --beige: #e8dcc8;
+      --text-light: rgba(240, 234, 214, 0.9);
+      --text-dim: rgba(240, 234, 214, 0.55);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ========== CANVAS DE ESTRELAS (fundo global) ========== */
+    #starfield-global {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ========== SEÇÕES ========== */
+    section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px;
+      overflow: hidden;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ========== TELA 1 — CONVITE ========== */
+    #hero {
+      min-height: 100vh;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 40%, rgba(27, 38, 59, 0.5) 0%, transparent 70%);
+    }
+
+    #hero .moon {
+      position: absolute;
+      top: 12%;
+      right: 15%;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5f0d0, #c8b88a, #8a7d5a);
+      box-shadow: 0 0 40px 12px rgba(212, 175, 55, 0.15), 0 0 80px 20px rgba(212, 175, 55, 0.06);
+      opacity: 0.85;
+      animation: moonGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes moonGlow {
+      0% { box-shadow: 0 0 40px 12px rgba(212, 175, 55, 0.15), 0 0 80px 20px rgba(212, 175, 55, 0.06); }
+      100% { box-shadow: 0 0 55px 18px rgba(212, 175, 55, 0.22), 0 0 110px 30px rgba(212, 175, 55, 0.09); }
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      opacity: 0;
+      animation: fadeInUp 2.5s ease-out 0.8s forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-line-1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      max-width: 650px;
+      line-height: 1.7;
+    }
+
+    .hero-line-2 {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 300;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+      max-width: 550px;
+      line-height: 1.8;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 4px 0;
+    }
+
+    .btn-open {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 16px 40px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-open::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    .btn-open:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .btn-open:hover::before {
+      opacity: 1;
+    }
+
+    .btn-open:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Botão de som (canto da tela) */
+    #sound-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(10, 10, 26, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(8px);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.4s;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #sound-toggle.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #sound-toggle:hover {
+      border-color: var(--gold);
+      background: rgba(10, 10, 26, 0.9);
+    }
+
+    /* ========== TELA 2 — A CARTA ========== */
+    #letter-section {
+      background: radial-gradient(ellipse at 50% 30%, rgba(20, 30, 50, 0.6), var(--navy) 80%);
+      display: none;
+      padding: 60px 24px;
+    }
+
+    #letter-section.visible {
+      display: flex;
+    }
+
+    .letter-paper {
+      max-width: 620px;
+      width: 100%;
+      background: linear-gradient(135deg, #faf5e8 0%, #f2e8d5 30%, #ece0ca 60%, #f5ede0 100%);
+      border-radius: 4px;
+      padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 48px);
+      box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.3),
+        0 1px 4px rgba(0, 0, 0, 0.15),
+        inset 0 0 60px rgba(180, 160, 120, 0.08);
+      position: relative;
+      color: #3a2e1f;
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.3vw, 1.15rem);
+      line-height: 2;
+      letter-spacing: 0.02em;
+      transform-origin: center top;
+      opacity: 0;
+      transform: translateY(40px) scale(0.97);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .letter-paper.appear {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 31px,
+          rgba(180, 160, 120, 0.06) 31px,
+          rgba(180, 160, 120, 0.06) 32px
+        );
+      pointer-events: none;
+    }
+
+    .letter-paper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      box-shadow: inset 0 0 80px rgba(180, 160, 120, 0.1);
+      pointer-events: none;
+    }
+
+    .letter-text {
+      position: relative;
+      z-index: 1;
+      white-space: pre-wrap;
+      min-height: 200px;
+    }
+
+    .letter-text .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: rgba(58, 46, 31, 0.5);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 0.9s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .letter-signature {
+      margin-top: 32px;
+      font-family: var(--font-script);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: #5a4a3a;
+      opacity: 0;
+      transition: opacity 1s ease;
+      text-align: right;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-signature.show {
+      opacity: 1;
+    }
+
+    .btn-more {
+      display: none;
+      margin-top: 36px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-more.show {
+      display: block;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .btn-more button {
+      padding: 14px 36px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      letter-spacing: 0.06em;
+      color: #3a2e1f;
+      background: transparent;
+      border: 1px solid rgba(58, 46, 31, 0.3);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+
+    .btn-more button:hover {
+      background: rgba(58, 46, 31, 0.05);
+      border-color: rgba(58, 46, 31, 0.5);
+      box-shadow: 0 2px 12px rgba(58, 46, 31, 0.1);
+    }
+
+    /* ========== TELA 3 — CARTÕES ========== */
+    #cards-section {
+      background: radial-gradient(ellipse at 50% 50%, rgba(20, 30, 50, 0.4), var(--navy) 70%);
+      display: none;
+      padding: 100px 24px;
+    }
+
+    #cards-section.visible {
+      display: flex;
+    }
+
+    .cards-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .cards-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 400;
+      color: var(--pearl);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .cards-header p {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+      font-style: italic;
+    }
+
+    .cards-counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .cards-counter .counter-num {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      perspective: 1200px;
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
+
+    .card-flip {
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      border-radius: 10px;
+    }
+
+    .card-flip.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      text-align: center;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      overflow: hidden;
+    }
+
+    .card-front {
+      background: linear-gradient(145deg, rgba(27, 38, 59, 0.95), rgba(13, 27, 42, 0.98));
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 0 40px rgba(212, 175, 55, 0.03);
+      transition: box-shadow 0.4s, border-color 0.4s;
+    }
+
+    .card-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.06), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .card-flip:hover .card-front {
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.08), inset 0 0 50px rgba(212, 175, 55, 0.05);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .card-flip:hover .card-front::before {
+      opacity: 1;
+    }
+
+    .card-front .card-word {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 400;
+      color: var(--pearl);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-front .card-number {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      margin-bottom: 12px;
+      opacity: 0.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-back {
+      background: linear-gradient(145deg, #faf5e8, #f0e8d5);
+      transform: rotateY(180deg);
+      color: #3a2e1f;
+      font-family: var(--font-serif);
+      font-size: clamp(0.82rem, 1.8vw, 0.95rem);
+      line-height: 1.7;
+      border-color: rgba(180, 160, 120, 0.3);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), inset 0 0 40px rgba(180, 160, 120, 0.08);
+    }
+
+    .card-back .card-word-back {
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8a7d5a;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .card-back p {
+      font-style: italic;
+      opacity: 0.85;
+    }
+
+    /* Estrelas ao clicar */
+    .star-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 8px 2px rgba(212, 175, 55, 0.6);
+      animation: starBurst 0.7s ease-out forwards;
+    }
+
+    @keyframes starBurst {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0) translate(var(--tx), var(--ty)); }
+    }
+
+    /* Mensagem final dos cartões */
+    .cards-complete-msg {
+      text-align: center;
+      margin-top: 50px;
+      padding: 30px 24px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      background: rgba(10, 10, 26, 0.5);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      pointer-events: none;
+    }
+
+    .cards-complete-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .cards-complete-msg p {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-style: italic;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+      line-height: 1.8;
+    }
+
+    .cards-complete-msg .btn-open {
+      margin-top: 24px;
+      pointer-events: auto;
+      display: inline-block;
+    }
+
+    /* ========== GALERIA ========== */
+    #gallery-section {
+      background: radial-gradient(ellipse at 30% 60%, rgba(20, 30, 50, 0.5), var(--navy) 70%);
+      display: none;
+      padding: 100px 24px;
+    }
+
+    #gallery-section.visible {
+      display: flex;
+    }
+
+    .gallery-title {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--pearl);
+      letter-spacing: 0.04em;
+      margin-bottom: 60px;
+      line-height: 1.5;
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    .video-frame {
+      flex: 0 0 auto;
+      width: min(420px, 90vw);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 80px rgba(212, 175, 55, 0.04);
+      border: 2px solid rgba(212, 175, 55, 0.15);
+      position: relative;
+      background: #000;
+      transition: box-shadow 0.5s;
+    }
+
+    .video-frame:hover {
+      box-shadow: 0 12px 60px rgba(0, 0, 0, 0.6), 0 0 120px rgba(212, 175, 55, 0.07);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .video-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 20px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--pearl);
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    .polaroid-frame {
+      flex: 0 0 auto;
+      width: min(300px, 80vw);
+      background: #faf5e8;
+      padding: 14px 14px 0 14px;
+      border-radius: 3px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.2);
+      transform: rotate(-2deg);
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s;
+      position: relative;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 12px 50px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .polaroid-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1px;
+      filter: brightness(1) contrast(1) saturate(1);
+    }
+
+    .polaroid-caption {
+      padding: 16px 8px 18px;
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: 1.4rem;
+      color: #5a4a3a;
+      line-height: 1.3;
+    }
+
+    .reveal-msg {
+      margin-top: 60px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      font-style: italic;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+    }
+
+    .gallery-next-wrap {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    /* ========== CONSTELAÇÃO ========== */
+    #constellation-section {
+      background: radial-gradient(ellipse at 50% 50%, #050510, #0a0a1a 60%, #020208);
+      display: none;
+      padding: 0;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #constellation-section.visible {
+      display: flex;
+    }
+
+    #constellation-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .constellation-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 60px 24px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .constellation-content * {
+      pointer-events: auto;
+    }
+
+    .constellation-intro {
+      max-width: 650px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .constellation-intro.hidden {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+    }
+
+    .constellation-intro p {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-light);
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+    }
+
+    .constellation-intro p.dim {
+      font-size: clamp(0.85rem, 2vw, 1.05rem);
+      color: var(--text-dim);
+    }
+
+    .interactive-star {
+      position: absolute;
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: transform 0.4s ease;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .interactive-star:hover {
+      transform: scale(1.3);
+    }
+
+    .interactive-star::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 16px 4px rgba(212, 175, 55, 0.5), 0 0 40px 10px rgba(212, 175, 55, 0.15);
+      animation: starPulse 2.5s ease-in-out infinite alternate;
+    }
+
+    .interactive-star:nth-child(2)::after {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes starPulse {
+      0% { box-shadow: 0 0 16px 4px rgba(212, 175, 55, 0.5), 0 0 40px 10px rgba(212, 175, 55, 0.15); }
+      100% { box-shadow: 0 0 24px 8px rgba(212, 175, 55, 0.7), 0 0 60px 18px rgba(212, 175, 55, 0.25); }
+    }
+
+    .interactive-star .star-label {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--text-dim);
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .interactive-star:hover .star-label {
+      opacity: 1;
+    }
+
+    .interactive-star.visited::after {
+      background: #fff;
+      box-shadow: 0 0 20px 6px rgba(255, 255, 255, 0.6), 0 0 50px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .memory-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(5, 5, 15, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .memory-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .memory-modal-inner {
+      max-width: 500px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      background: #0a0a1a;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(212, 175, 55, 0.05);
+      position: relative;
+      transform: scale(0.92) translateY(20px);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .memory-modal.open .memory-modal-inner {
+      transform: scale(1) translateY(0);
+    }
+
+    .memory-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(10, 10, 26, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--pearl);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      backdrop-filter: blur(4px);
+    }
+
+    .memory-modal-close:hover {
+      background: rgba(10, 10, 26, 0.95);
+      border-color: var(--gold);
+    }
+
+    .memory-modal-content {
+      padding: 20px;
+    }
+
+    .memory-modal-content video,
+    .memory-modal-content img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .memory-modal-content .polaroid-in-modal {
+      background: #faf5e8;
+      padding: 12px 12px 0;
+      border-radius: 3px;
+      transform: rotate(-1deg);
+    }
+
+    .memory-modal-content .polaroid-in-modal img {
+      border-radius: 1px;
+      filter: brightness(1) contrast(1) saturate(1);
+    }
+
+    .memory-modal-content .polaroid-in-modal .polaroid-cap {
+      padding: 14px 6px 16px;
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: 1.3rem;
+      color: #5a4a3a;
+    }
+
+    .memory-caption {
+      margin-top: 16px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+    }
+
+    .constellation-reveal {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      background: radial-gradient(ellipse at 50% 50%, rgba(10, 10, 26, 0.3), rgba(5, 5, 15, 0.6));
+    }
+
+    .constellation-reveal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .constellation-reveal p {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--pearl);
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+      max-width: 600px;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .constellation-reveal p.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== POEMA ========== */
+    #poem-section {
+      background: radial-gradient(ellipse at 60% 30%, rgba(15, 25, 45, 0.7), #050510 70%);
+      display: none;
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #poem-section.visible {
+      display: flex;
+    }
+
+    .poem-container {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .poem-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--pearl);
+      letter-spacing: 0.04em;
+      margin-bottom: 50px;
+      line-height: 1.5;
+    }
+
+    .poem-body {
+      font-family: var(--font-script);
+      font-size: clamp(1.3rem, 3.2vw, 1.8rem);
+      line-height: 2.2;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+      min-height: 320px;
+      position: relative;
+    }
+
+    .poem-line {
+      display: block;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      margin-bottom: 4px;
+    }
+
+    .poem-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .poem-line.break {
+      margin-bottom: 16px;
+    }
+
+    .poem-final-msg {
+      margin-top: 50px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      font-style: italic;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
+
+    .poem-final-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== MÚSICA ========== */
+    #youtube-player-container {
+      position: fixed;
+      bottom: -9999px;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* ========== TELA FINAL ========== */
+    #final-section {
+      background: radial-gradient(ellipse at 50% 40%, #0d1b2a, #050510 60%, #020208);
+      display: none;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 24px;
+    }
+
+    #final-section.visible {
+      display: flex;
+    }
+
+    #final-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .final-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .final-line {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--pearl);
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+      max-width: 550px;
+    }
+
+    .final-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .final-line.emphasis {
+      font-size: clamp(1.15rem, 3.2vw, 1.6rem);
+      color: var(--gold-light);
+    }
+
+    .final-signature {
+      font-family: var(--font-script);
+      font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+      margin-top: 20px;
+    }
+
+    .final-signature.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-restart {
+      margin-top: 40px;
+      padding: 14px 40px;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      background: transparent;
+      border: 1px solid rgba(240, 234, 214, 0.15);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    .btn-restart.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-restart:hover {
+      color: var(--pearl);
+      border-color: rgba(212, 175, 55, 0.4);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+    }
+
+    /* ========== SCROLL INDICATOR ========== */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeInUp 2s ease-out 3s forwards;
+      pointer-events: none;
+    }
+
+    .scroll-hint span {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .scroll-hint .chevron {
+      width: 1px;
+      height: 24px;
+      background: linear-gradient(var(--text-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ========== RESPONSIVE TWEAKS ========== */
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 16px;
+      }
+
+      .hero-line-1 {
+        font-size: 1.15rem;
+      }
+
+      .letter-paper {
+        padding: 28px 20px;
+      }
+
+      .gallery-grid {
+        gap: 32px;
+      }
+
+      .polaroid-frame {
+        transform: rotate(-1.5deg);
+      }
+
+      .constellation-content {
+        padding: 40px 16px;
+      }
+    }
+
+    /* ========== SEÇÃO VISÍVEL — ANIMAÇÕES DE ENTRADA ========== */
+    .fade-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .fade-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas global de estrelas -->
+  <canvas id="starfield-global"></canvas>
+
+  <!-- ==================== TELA 1 — CONVITE ==================== -->
+  <section id="hero">
+    <div class="moon"></div>
+    <div class="hero-content">
+      <p class="hero-line-1">
+        "Existem coisas que a gente não consegue explicar... apenas sentir."
+      </p>
+      <div class="hero-divider"></div>
+      <p class="hero-line-2">
+        E essa é uma pequena tentativa de transformar algumas delas em palavras.
+      </p>
+      <button class="btn-open" id="btn-open">Abrir algo que fiz para você ♡</button>
+    </div>
+    <div class="scroll-hint">
+      <span>explore</span>
+      <div class="chevron"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 2 — A CARTA ==================== -->
+  <section id="letter-section">
+    <div class="section-inner" style="display:flex; justify-content:center;">
+      <div class="letter-paper" id="letter-paper">
+        <div class="letter-text" id="letter-text"></div>
+        <div class="letter-signature" id="letter-signature">com carinho ♡</div>
+        <div class="btn-more" id="btn-more">
+          <button id="btn-more-action">Tem mais uma coisa...</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 3 — CARTÕES ==================== -->
+  <section id="cards-section">
+    <div class="section-inner">
+      <div class="cards-header">
+        <h2>Seis motivos</h2>
+        <p>cada cartão guarda um pedacinho do que sinto</p>
+        <div class="cards-counter">
+          <span class="counter-num" id="cards-count">0</span>
+          <span>/ 6 descobertos</span>
+        </div>
+      </div>
+      <div class="cards-grid" id="cards-grid"></div>
+
+      <!-- Mensagem final + botão de continuar -->
+      <div class="cards-complete-msg" id="cards-complete-msg">
+        <p>"Seis cartões, seis motivos... e ainda assim existem tantas outras coisas que eu poderia escrever."</p>
+        <button class="btn-open" id="btn-cards-next">Continuar...</button>
+      </div>
+
+      <!-- Botão alternativo (sempre visível) para pular -->
+      <div style="text-align:center; margin-top: 48px;">
+        <button class="btn-open" id="btn-cards-skip" style="font-size:0.82rem; padding:10px 28px; opacity:0.55;">
+          pular para a galeria →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERIA ==================== -->
+  <section id="gallery-section">
+    <div class="section-inner">
+      <h2 class="gallery-title">"Algumas coisas merecem ser admiradas com calma."</h2>
+      <div class="gallery-grid">
+        <div class="video-frame fade-reveal">
+          <video controls playsinline preload="metadata">
+            <source src="https://i.imgur.com/9z13Ui4.mp4" type="video/mp4">
+          </video>
+          <div class="video-caption">um instante em movimento</div>
+        </div>
+        <div class="polaroid-frame fade-reveal">
+          <img src="https://i.imgur.com/isOXWhG.jpeg" alt="Uma lembrança especial" loading="lazy">
+          <div class="polaroid-caption">guardado com carinho</div>
+        </div>
+      </div>
+      <p class="reveal-msg">cada detalhe, cada instante — tudo isso é parte do que me faz querer continuar</p>
+      <div class="gallery-next-wrap">
+        <button class="btn-open" id="btn-gallery-next">Continuar para a constelação →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONSTELAÇÃO ==================== -->
+  <section id="constellation-section">
+    <canvas id="constellation-canvas"></canvas>
+    <div class="constellation-content">
+      <div class="constellation-intro" id="constellation-intro">
+        <p>"Até as estrelas parecem ter encontrado um jeito de se conectar."</p>
+        <p class="dim">Existem encontros que talvez sejam pequenos para o universo inteiro, mas podem significar muito para alguém.</p>
+        <p class="dim">Hoje eu quis transformar dois registros seus em duas pequenas estrelas.</p>
+        <p class="dim" style="font-size:0.8rem; opacity:0.5; margin-top:12px;">toque nas estrelas para descobrir</p>
+      </div>
+    </div>
+
+    <!-- Estrelas interativas -->
+    <div class="interactive-star" id="star-video" style="top: 30%; left: 25%;" title="abrir vídeo">
+      <span class="star-label">sua estrela — vídeo</span>
+    </div>
+    <div class="interactive-star" id="star-photo" style="top: 55%; left: 72%;" title="abrir fotografia">
+      <span class="star-label">sua estrela — fotografia</span>
+    </div>
+
+    <!-- Modal de lembrança -->
+    <div class="memory-modal" id="memory-modal">
+      <div class="memory-modal-inner">
+        <button class="memory-modal-close" id="memory-modal-close" aria-label="fechar">✕</button>
+        <div class="memory-modal-content" id="memory-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Revelação final -->
+    <div class="constellation-reveal" id="constellation-reveal">
+      <p id="reveal-p1">"Engraçado como duas pequenas imagens podem carregar tanta beleza."</p>
+      <p id="reveal-p2">"Talvez o universo seja enorme, mas algumas coisas conseguem fazer tudo parecer mais especial."</p>
+    </div>
+  </section>
+
+  <!-- ==================== POEMA ==================== -->
+  <section id="poem-section">
+    <div class="poem-container">
+      <h2 class="poem-title">"Um poema que recitarei para você um dia."</h2>
+      <div class="poem-body" id="poem-body"></div>
+      <p class="poem-final-msg" id="poem-final-msg">
+        "Talvez eu não seja artista, mas você me faz querer transformar sentimentos em arte."
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TELA FINAL ==================== -->
+  <section id="final-section">
+    <canvas id="final-canvas"></canvas>
+    <div class="final-content">
+      <p class="final-line" id="final-l1">"E se existe uma coisa que eu gostaria que você levasse daqui..."</p>
+      <p class="final-line emphasis" id="final-l2">"É que você nunca precise duvidar do quanto é especial."</p>
+      <p class="final-line" id="final-l3">"Não sei escrever o futuro, mas gostei da ideia de imaginar algumas páginas dele com você."</p>
+      <p class="final-signature" id="final-sig">"Com carinho, de alguém que dedicou um pedacinho do seu tempo para fazer você sorrir. ♡"</p>
+      <button class="btn-restart" id="btn-restart">Voltar ao começo</button>
+    </div>
+  </section>
+
+  <!-- Player do YouTube (invisível, controlado pelo botão flutuante) -->
+  <div id="youtube-player-container">
+    <div id="youtube-player"></div>
+  </div>
+
+  <!-- Botão de som flutuante -->
+  <button id="sound-toggle" aria-label="alternar música">
+    <svg id="sound-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+  (function() {
+    'use strict';
+
+    // ========== ESTRELAS GLOBAIS (canvas fixo) ==========
+    (function initGlobalStarfield() {
+      const canvas = document.getElementById('starfield-global');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let w, h;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        generateStars();
+      }
+
+      function generateStars() {
+        stars = [];
+        const count = Math.floor((w * h) / 9000);
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.2 + 0.2,
+            alpha: Math.random() * 0.6 + 0.2,
+            speed: Math.random() * 0.02 + 0.005,
+            phase: Math.random() * Math.PI * 2,
+            gold: Math.random() < 0.12
+          });
+        }
+      }
+
+      let t = 0;
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        t += 0.01;
+        for (const s of stars) {
+          const a = s.alpha + Math.sin(t * 3 + s.phase) * 0.2;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.gold
+            ? `rgba(232, 201, 106, ${Math.max(0, a)})`
+            : `rgba(240, 234, 214, ${Math.max(0, a)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      draw();
+    })();
+
+    // ========== CONTROLE DE SEÇÕES ==========
+    const sections = {
+      hero: document.getElementById('hero'),
+      letter: document.getElementById('letter-section'),
+      cards: document.getElementById('cards-section'),
+      gallery: document.getElementById('gallery-section'),
+      constellation: document.getElementById('constellation-section'),
+      poem: document.getElementById('poem-section'),
+      final: document.getElementById('final-section')
+    };
+
+    function showSection(name) {
+      Object.keys(sections).forEach(key => {
+        sections[key].classList.remove('visible');
+        if (key !== 'hero') sections[key].style.display = 'none';
+      });
+      if (name === 'hero') {
+        sections.hero.style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      sections[name].style.display = 'flex';
+      sections[name].classList.add('visible');
+      setTimeout(() => {
+        sections[name].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
+
+    // ========== TELA 1 — BOTÃO ABRIR ==========
+    document.getElementById('btn-open').addEventListener('click', function() {
+      initMusic();
+      showSection('letter');
+      setTimeout(() => {
+        document.getElementById('letter-paper').classList.add('appear');
+        startLetterTyping();
+      }, 400);
+    });
+
+    // ========== TELA 2 — CARTA QUE SE ESCREVE ==========
+    const letterText = `Oi, você...
+
+Talvez você não imagine quanto tempo dediquei pensando em como fazer isso.
+
+Eu poderia simplesmente escrever uma mensagem, escolher algumas palavras bonitas e dizer o quanto você é especial.
+
+Mas achei que você merecia algo diferente.
+
+Então resolvi transformar um pouquinho do que sinto em algo que você pudesse ver, descobrir e guardar.
+
+Não sei exatamente o que o futuro reserva, mas sei que conhecer você já é uma daquelas coisas bonitas que fazem a vida surpreender a gente.
+
+E se eu pudesse escolher uma forma de demonstrar isso, seria criando cada detalhe dessa pequena surpresa.
+
+Espero que, enquanto estiver aqui, você consiga perceber uma coisa:
+
+Cada pedacinho disso foi pensado com carinho.`;
+
+    let letterStarted = false;
+
+    function startLetterTyping() {
+      if (letterStarted) return;
+      letterStarted = true;
+
+      const container = document.getElementById('letter-text');
+      const signature = document.getElementById('letter-signature');
+      const btnMore = document.getElementById('btn-more');
+
+      let charIndex = 0;
+      const totalChars = letterText.length;
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor-blink';
+      container.appendChild(cursor);
+
+      function typeNext() {
+        if (charIndex < totalChars) {
+          const char = letterText[charIndex];
+          cursor.insertAdjacentText('beforebegin', char);
+          charIndex++;
+
+          let delay = 28 + Math.random() * 22;
+
+          if (char === '.' || char === '!' || char === '?') {
+            delay = 350 + Math.random() * 200;
+          } else if (char === ',') {
+            delay = 150 + Math.random() * 100;
+          } else if (char === '\n') {
+            delay = 200 + Math.random() * 150;
+          }
+
+          setTimeout(typeNext, delay);
+        } else {
+          cursor.remove();
+          setTimeout(() => {
+            signature.classList.add('show');
+            btnMore.classList.add('show');
+          }, 800);
+        }
+      }
+
+      setTimeout(typeNext, 1000);
+    }
+
+    // Botão "Tem mais uma coisa..."
+    document.getElementById('btn-more-action').addEventListener('click', function() {
+      showSection('cards');
+      setTimeout(() => initCards(), 300);
+    });
+
+    // ========== TELA 3 — CARTÕES ==========
+    const cardsData = [
+      {
+        word: 'Seu Sorriso',
+        text: 'Porque existe algo no seu sorriso que consegue deixar até os dias mais comuns um pouquinho mais bonitos.'
+      },
+      {
+        word: 'Seu Jeito',
+        text: 'Porque não é apenas sobre sua aparência. É sobre os pequenos detalhes que fazem você ser exatamente quem é.'
+      },
+      {
+        word: 'Sua Essência',
+        text: 'Porque existe uma beleza nas pessoas que não precisa ser explicada, e você tem um jeito especial de demonstrar isso.'
+      },
+      {
+        word: 'Sua Presença',
+        text: 'Porque algumas pessoas chegam e tornam os momentos mais especiais simplesmente por estarem neles.'
+      },
+      {
+        word: 'Seus Detalhes',
+        text: 'Porque são justamente aquelas pequenas coisas que talvez você nem perceba que tornam você tão especial aos meus olhos.'
+      },
+      {
+        word: 'Você',
+        text: 'Porque depois de tentar encontrar tantas palavras bonitas, percebi que nenhuma delas conseguiria substituir a mais importante: você.'
+      }
+    ];
+
+    let cardsInitialized = false;
+    let discoveredCount = 0;
+    const discoveredSet = new Set();
+
+    function initCards() {
+      if (cardsInitialized) return;
+      cardsInitialized = true;
+
+      const grid = document.getElementById('cards-grid');
+
+      cardsData.forEach((card, i) => {
+        const flipEl = document.createElement('div');
+        flipEl.className = 'card-flip';
+        flipEl.dataset.index = i;
+
+        const inner = document.createElement('div');
+        inner.className = 'card-inner';
+
+        const front = document.createElement('div');
+        front.className = 'card-face card-front';
+        front.innerHTML = '<span class="card-number">0' + (i + 1) + '</span><span class="card-word">' + card.word + '</span>';
+
+        const back = document.createElement('div');
+        back.className = 'card-face card-back';
+        back.innerHTML = '<span class="card-word-back">' + card.word + '</span><p>' + card.text + '</p>';
+
+        inner.appendChild(front);
+        inner.appendChild(back);
+        flipEl.appendChild(inner);
+        grid.appendChild(flipEl);
+
+        flipEl.addEventListener('click', function() {
+          flipEl.classList.toggle('flipped');
+
+          spawnStars(flipEl);
+
+          if (flipEl.classList.contains('flipped')) {
+            if (!discoveredSet.has(i)) {
+              discoveredSet.add(i);
+              discoveredCount++;
+              updateCardsCounter();
+            }
+          } else {
+            if (discoveredSet.has(i)) {
+              discoveredSet.delete(i);
+              discoveredCount--;
+              updateCardsCounter();
+            }
+          }
+        });
+      });
+    }
+
+    function updateCardsCounter() {
+      document.getElementById('cards-count').textContent = discoveredCount;
+
+      if (discoveredCount >= 6) {
+        setTimeout(() => {
+          document.getElementById('cards-complete-msg').classList.add('show');
+        }, 500);
+      } else {
+        document.getElementById('cards-complete-msg').classList.remove('show');
+      }
+    }
+
+    // Botão "Continuar..." que aparece após descobrir os 6 cartões
+    document.getElementById('btn-cards-next').addEventListener('click', function() {
+      showSection('gallery');
+      setTimeout(() => revealGalleryItems(), 300);
+    });
+
+    // Botão alternativo para pular os cartões
+    document.getElementById('btn-cards-skip').addEventListener('click', function() {
+      showSection('gallery');
+      setTimeout(() => revealGalleryItems(), 300);
+    });
+
+    function spawnStars(el) {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      for (let i = 0; i < 6; i++) {
+        const star = document.createElement('div');
+        star.className = 'star-burst';
+        const angle = (Math.PI * 2 / 6) * i;
+        const dist = 30 + Math.random() * 40;
+        star.style.left = cx + 'px';
+        star.style.top = cy + 'px';
+        star.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        star.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 750);
+      }
+    }
+
+    // ========== GALERIA ==========
+    function revealGalleryItems() {
+      document.querySelectorAll('#gallery-section .fade-reveal').forEach(el => {
+        el.classList.add('revealed');
+      });
+    }
+
+    // Botão para avançar da galeria para a constelação
+    document.getElementById('btn-gallery-next').addEventListener('click', function() {
+      showSection('constellation');
+      setTimeout(() => initConstellation(), 300);
+    });
+
+    // ========== CONSTELAÇÃO ==========
+    const constellationCanvas = document.getElementById('constellation-canvas');
+    const cCtx = constellationCanvas.getContext('2d');
+    let constellationStars = [];
+    let constellationActive = false;
+    let constellationVisited = { video: false, photo: false };
+    let constellationRevealed = false;
+    let animFrameConstellation = null;
+
+    function initConstellation() {
+      if (constellationActive) return;
+      constellationActive = true;
+
+      const section = document.getElementById('constellation-section');
+      constellationCanvas.width = section.clientWidth;
+      constellationCanvas.height = section.clientHeight;
+
+      constellationStars = [];
+      const count = Math.floor((constellationCanvas.width * constellationCanvas.height) / 8000);
+      for (let i = 0; i < count; i++) {
+        constellationStars.push({
+          x: Math.random() * constellationCanvas.width,
+          y: Math.random() * constellationCanvas.height,
+          r: Math.random() * 1 + 0.3,
+          alpha: Math.random() * 0.5 + 0.1,
+          phase: Math.random() * Math.PI * 2,
+          gold: Math.random() < 0.15
+        });
+      }
+
+      drawConstellation();
+    }
+
+    let cT = 0;
+    function drawConstellation() {
+      if (!constellationActive) return;
+      cT += 0.008;
+
+      cCtx.clearRect(0, 0, constellationCanvas.width, constellationCanvas.height);
+
+      const grad = cCtx.createRadialGradient(
+        constellationCanvas.width / 2, constellationCanvas.height / 2, 0,
+        constellationCanvas.width / 2, constellationCanvas.height / 2, constellationCanvas.width * 0.7
+      );
+      grad.addColorStop(0, '#0a0a20');
+      grad.addColorStop(1, '#020208');
+      cCtx.fillStyle = grad;
+      cCtx.fillRect(0, 0, constellationCanvas.width, constellationCanvas.height);
+
+      for (const s of constellationStars) {
+        const a = s.alpha + Math.sin(cT * 2 + s.phase) * 0.15;
+        cCtx.beginPath();
+        cCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        cCtx.fillStyle = s.gold
+          ? 'rgba(232, 201, 106, ' + Math.max(0, a) + ')'
+          : 'rgba(240, 234, 214, ' + Math.max(0, a) + ')';
+        cCtx.fill();
+      }
+
+      if (constellationVisited.video && constellationVisited.photo && constellationRevealed) {
+        const starAVideo = document.getElementById('star-video');
+        const starBPhoto = document.getElementById('star-photo');
+        const sectionRect = document.getElementById('constellation-section').getBoundingClientRect();
+
+        const ax = starAVideo.getBoundingClientRect().left + starAVideo.offsetWidth / 2 - sectionRect.left;
+        const ay = starAVideo.getBoundingClientRect().top + starAVideo.offsetHeight / 2 - sectionRect.top;
+        const bx = starBPhoto.getBoundingClientRect().left + starBPhoto.offsetWidth / 2 - sectionRect.left;
+        const by = starBPhoto.getBoundingClientRect().top + starBPhoto.offsetHeight / 2 - sectionRect.top;
+
+        drawHeartConstellation(ax, ay, bx, by);
+      }
+
+      animFrameConstellation = requestAnimationFrame(drawConstellation);
+    }
+
+    function drawHeartConstellation(ax, ay, bx, by) {
+      const cx = (ax + bx) / 2;
+      const cy = (ay + by) / 2 - 30;
+      const size = Math.min(Math.abs(bx - ax), Math.abs(by - ay)) * 0.6 + 60;
+
+      cCtx.save();
+      cCtx.strokeStyle = 'rgba(232, 201, 106, ' + (0.5 + Math.sin(cT * 2) * 0.2) + ')';
+      cCtx.lineWidth = 1.2;
+      cCtx.shadowColor = 'rgba(232, 201, 106, 0.6)';
+      cCtx.shadowBlur = 8;
+
+      cCtx.beginPath();
+      for (let t = 0; t <= 1; t += 0.01) {
+        const angle = t * Math.PI * 2;
+        const heartX = 16 * Math.pow(Math.sin(angle), 3);
+        const heartY = -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
+
+        const px = cx + (heartX / 16) * size * 0.5;
+        const py = cy + (heartY / 16) * size * 0.5;
+
+        if (t === 0) cCtx.moveTo(px, py);
+        else cCtx.lineTo(px, py);
+      }
+      cCtx.stroke();
+
+      for (let i = 0; i < 12; i++) {
+        const angle = (i / 12) * Math.PI * 2 + cT * 0.3;
+        const r = size * 0.6 + Math.sin(cT * 1.5 + i) * 10;
+        const px = cx + Math.cos(angle) * r;
+        const py = cy + Math.sin(angle) * r;
+        const a = 0.3 + Math.sin(cT * 3 + i) * 0.3;
+
+        cCtx.beginPath();
+        cCtx.arc(px, py, 1.5, 0, Math.PI * 2);
+        cCtx.fillStyle = 'rgba(232, 201, 106, ' + Math.max(0, a) + ')';
+        cCtx.shadowBlur = 6;
+        cCtx.fill();
+      }
+
+      cCtx.restore();
+    }
+
+    document.getElementById('star-video').addEventListener('click', function() {
+      openMemory('video');
+    });
+
+    document.getElementById('star-photo').addEventListener('click', function() {
+      openMemory('photo');
+    });
+
+    function openMemory(type) {
+      const modal = document.getElementById('memory-modal');
+      const content = document.getElementById('memory-modal-content');
+
+      if (type === 'video') {
+        content.innerHTML = '<video controls playsinline autoplay><source src="https://i.imgur.com/9z13Ui4.mp4" type="video/mp4"></video><p class="memory-caption">um instante em movimento</p>';
+        constellationVisited.video = true;
+        document.getElementById('star-video').classList.add('visited');
+      } else {
+        content.innerHTML = '<div class="polaroid-in-modal"><img src="https://i.imgur.com/isOXWhG.jpeg" alt="Uma lembrança especial" style="width:100%; display:block;"><div class="polaroid-cap">guardado com carinho</div></div><p class="memory-caption">um instante congelado no tempo</p>';
+        constellationVisited.photo = true;
+        document.getElementById('star-photo').classList.add('visited');
+      }
+
+      modal.classList.add('open');
+
+      if (constellationVisited.video && constellationVisited.photo) {
+        document.getElementById('constellation-intro').classList.add('hidden');
+        setTimeout(() => {
+          const modalEl = document.getElementById('memory-modal');
+          const checkClose = setInterval(() => {
+            if (!modalEl.classList.contains('open')) {
+              clearInterval(checkClose);
+              revealConstellation();
+            }
+          }, 300);
+        }, 800);
+      }
+    }
+
+    function revealConstellation() {
+      if (constellationRevealed) return;
+      constellationRevealed = true;
+
+      const revealEl = document.getElementById('constellation-reveal');
+      revealEl.classList.add('show');
+
+      const p1 = document.getElementById('reveal-p1');
+      const p2 = document.getElementById('reveal-p2');
+
+      setTimeout(() => p1.classList.add('show'), 800);
+      setTimeout(() => p2.classList.add('show'), 3000);
+
+      setTimeout(() => {
+        if (!document.getElementById('btn-continue-poem')) {
+          const btn = document.createElement('button');
+          btn.id = 'btn-continue-poem';
+          btn.className = 'btn-open';
+          btn.textContent = 'Continuar a leitura...';
+          btn.style.marginTop = '40px';
+          btn.style.pointerEvents = 'auto';
+          btn.addEventListener('click', function() {
+            revealEl.classList.remove('show');
+            showSection('poem');
+            setTimeout(() => initPoem(), 300);
+          });
+          revealEl.appendChild(btn);
+        }
+      }, 5000);
+    }
+
+    document.getElementById('memory-modal-close').addEventListener('click', function() {
+      document.getElementById('memory-modal').classList.remove('open');
+      const vid = document.querySelector('#memory-modal-content video');
+      if (vid) vid.pause();
+    });
+
+    document.getElementById('memory-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('open');
+        const vid = document.querySelector('#memory-modal-content video');
+        if (vid) vid.pause();
+      }
+    });
+
+    // ========== POEMA ==========
+    const poemLines = [
+      'Eu não sou Van Gogh,',
+      'mas quero te eternizar nas minhas noites estreladas.',
+      '',
+      'Também não sei pintar,',
+      'mas, se você pedir, te pinto um quadro,',
+      'como Leonardo da Vinci pintou a Mona Lisa.',
+      '',
+      'E se um dia acontecer de a gente se casar,',
+      'eu mesmo pintarei a igreja,',
+      'só para te ver entrar de branco.'
+    ];
+
+    let poemStarted = false;
+
+    function initPoem() {
+      if (poemStarted) return;
+      poemStarted = true;
+
+      const container = document.getElementById('poem-body');
+      container.innerHTML = '';
+
+      const lineEls = poemLines.map((line) => {
+        const el = document.createElement('span');
+        el.className = 'poem-line' + (line === '' ? ' break' : '');
+        el.textContent = line || '\u00A0';
+        container.appendChild(el);
+        return el;
+      });
+
+      lineEls.forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.add('show');
+        }, 600 + i * 700);
+      });
+
+      const totalDelay = 600 + poemLines.length * 700 + 800;
+      setTimeout(() => {
+        document.getElementById('poem-final-msg').classList.add('show');
+      }, totalDelay);
+
+      setTimeout(() => {
+        if (!document.getElementById('btn-poem-next')) {
+          const btn = document.createElement('button');
+          btn.id = 'btn-poem-next';
+          btn.className = 'btn-open';
+          btn.textContent = 'Continuar...';
+          btn.style.marginTop = '40px';
+          btn.style.display = 'inline-block';
+          btn.addEventListener('click', function() {
+            showSection('final');
+            setTimeout(() => initFinal(), 300);
+          });
+          document.querySelector('.poem-container').appendChild(btn);
+        }
+      }, totalDelay + 1500);
+    }
+
+    // ========== TELA FINAL ==========
+    const finalCanvas = document.getElementById('final-canvas');
+    const fCtx = finalCanvas.getContext('2d');
+    let finalActive = false;
+    let finalStars = [];
+    let finalHeartParticles = [];
+    let finalT = 0;
+
+    function initFinal() {
+      if (finalActive) return;
+      finalActive = true;
+
+      const section = document.getElementById('final-section');
+      finalCanvas.width = section.clientWidth;
+      finalCanvas.height = section.clientHeight;
+
+      finalStars = [];
+      for (let i = 0; i < 200; i++) {
+        finalStars.push({
+          x: Math.random() * finalCanvas.width,
+          y: Math.random() * finalCanvas.height,
+          r: Math.random() * 1.2 + 0.2,
+          alpha: Math.random() * 0.5 + 0.1,
+          phase: Math.random() * Math.PI * 2,
+          gold: Math.random() < 0.2
+        });
+      }
+
+      finalHeartParticles = [];
+      const cx = finalCanvas.width / 2;
+      const cy = finalCanvas.height * 0.4;
+      const scale = Math.min(finalCanvas.width, finalCanvas.height) * 0.12;
+
+      for (let i = 0; i < 80; i++) {
+        const t = (i / 80) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        finalHeartParticles.push({
+          x: cx + hx * scale,
+          y: cy + hy * scale,
+          baseX: cx + hx * scale,
+          baseY: cy + hy * scale,
+          r: Math.random() * 1.5 + 0.5,
+          phase: Math.random() * Math.PI * 2,
+          delay: Math.random() * 2
+        });
+      }
+
+      drawFinal();
+
+      setTimeout(() => document.getElementById('final-l1').classList.add('show'), 1500);
+      setTimeout(() => document.getElementById('final-l2').classList.add('show'), 4000);
+      setTimeout(() => document.getElementById('final-l3').classList.add('show'), 7000);
+      setTimeout(() => document.getElementById('final-sig').classList.add('show'), 10000);
+      setTimeout(() => document.getElementById('btn-restart').classList.add('show'), 12000);
+    }
+
+    function drawFinal() {
+      if (!finalActive) return;
+      finalT += 0.01;
+
+      fCtx.clearRect(0, 0, finalCanvas.width, finalCanvas.height);
+
+      const grad = fCtx.createRadialGradient(
+        finalCanvas.width / 2, finalCanvas.height * 0.4, 0,
+        finalCanvas.width / 2, finalCanvas.height * 0.4, finalCanvas.width * 0.8
+      );
+      grad.addColorStop(0, '#0d1b2a');
+      grad.addColorStop(0.5, '#050510');
+      grad.addColorStop(1, '#020208');
+      fCtx.fillStyle = grad;
+      fCtx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+
+      for (const s of finalStars) {
+        const a = s.alpha + Math.sin(finalT * 2 + s.phase) * 0.15;
+        fCtx.beginPath();
+        fCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        fCtx.fillStyle = s.gold
+          ? 'rgba(232, 201, 106, ' + Math.max(0, a) + ')'
+          : 'rgba(240, 234, 214, ' + Math.max(0, a) + ')';
+        fCtx.fill();
+      }
+
+      for (const p of finalHeartParticles) {
+        if (finalT < p.delay) continue;
+
+        const pulse = 1 + Math.sin(finalT * 2 + p.phase) * 0.15;
+        const px = p.x + Math.cos(finalT + p.phase) * 3;
+        const py = p.y + Math.sin(finalT + p.phase) * 3;
+        const alpha = 0.4 + Math.sin(finalT * 3 + p.phase) * 0.3;
+
+        fCtx.beginPath();
+        fCtx.arc(px, py, p.r * pulse, 0, Math.PI * 2);
+        fCtx.fillStyle = 'rgba(232, 201, 106, ' + Math.max(0, alpha) + ')';
+        fCtx.shadowColor = 'rgba(232, 201, 106, 0.5)';
+        fCtx.shadowBlur = 6;
+        fCtx.fill();
+        fCtx.shadowBlur = 0;
+      }
+
+      requestAnimationFrame(drawFinal);
+    }
+
+    // Botão reiniciar
+    document.getElementById('btn-restart').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        letterStarted = false;
+        poemStarted = false;
+        constellationRevealed = false;
+        constellationVisited = { video: false, photo: false };
+        constellationActive = false;
+        finalActive = false;
+
+        document.getElementById('letter-paper').classList.remove('appear');
+        document.getElementById('letter-text').innerHTML = '';
+        document.getElementById('letter-signature').classList.remove('show');
+        document.getElementById('btn-more').classList.remove('show');
+        document.getElementById('cards-complete-msg').classList.remove('show');
+        document.getElementById('poem-final-msg').classList.remove('show');
+        document.getElementById('poem-body').innerHTML = '';
+        document.getElementById('constellation-intro').classList.remove('hidden');
+        document.getElementById('constellation-reveal').classList.remove('show');
+        document.getElementById('reveal-p1').classList.remove('show');
+        document.getElementById('reveal-p2').classList.remove('show');
+        document.getElementById('star-video').classList.remove('visited');
+        document.getElementById('star-photo').classList.remove('visited');
+
+        ['final-l1','final-l2','final-l3','final-sig','btn-restart'].forEach(id => {
+          document.getElementById(id).classList.remove('show');
+        });
+
+        const btnPoem = document.getElementById('btn-poem-next');
+        if (btnPoem) btnPoem.remove();
+        const btnContinue = document.getElementById('btn-continue-poem');
+        if (btnContinue) btnContinue.remove();
+
+        discoveredCount = 0;
+        discoveredSet.clear();
+        document.getElementById('cards-count').textContent = '0';
+        document.getElementById('cards-grid').innerHTML = '';
+        cardsInitialized = false;
+
+        showSection('hero');
+      }, 800);
+    });
+
+    // ========== MÚSICA ==========
+    let ytPlayer = null;
+    let musicPlaying = false;
+    let musicInitialized = false;
+
+    function initMusic() {
+      if (musicInitialized) return;
+      musicInitialized = true;
+
+      const container = document.getElementById('youtube-player');
+      const iframe = document.createElement('iframe');
+      iframe.id = 'yt-iframe';
+      iframe.width = '200';
+      iframe.height = '200';
+      iframe.src = 'https://www.youtube.com/embed/har3c93pJe0?enablejsapi=1&start=10&autoplay=0&controls=0&rel=0&playsinline=1&origin=' + encodeURIComponent(window.location.origin);
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.style.border = 'none';
+      container.appendChild(iframe);
+
+      const soundToggle = document.getElementById('sound-toggle');
+      soundToggle.classList.add('visible');
+
+      window.onYouTubeIframeAPIReady = function() {
+        ytPlayer = new YT.Player('yt-iframe', {
+          events: {
+            'onReady': function(event) {
+              event.target.setVolume(70);
+            }
+          }
+        });
+      };
+
+      if (window.YT && window.YT.Player) {
+        window.onYouTubeIframeAPIReady();
+      } else {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
+
+    document.getElementById('sound-toggle').addEventListener('click', function() {
+      const icon = document.getElementById('sound-icon');
+
+      if (!ytPlayer || !ytPlayer.playVideo) {
+        if (window.YT && window.YT.Player) {
+          ytPlayer = new YT.Player('yt-iframe');
+        }
+        return;
+      }
+
+      if (musicPlaying) {
+        ytPlayer.pauseVideo();
+        musicPlaying = false;
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      } else {
+        ytPlayer.playVideo();
+        musicPlaying = true;
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+      }
+    });
+
+    // ========== NAVEGAÇÃO AUTOMÁTICA POR SCROLL (opcional) ==========
+    window.addEventListener('load', function() {
+      const gallerySection = document.getElementById('gallery-section');
+      if (gallerySection) {
+        const galleryObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.querySelectorAll('.fade-reveal').forEach(el => el.classList.add('revealed'));
+            }
+          });
+        }, { threshold: 0.1 });
+        galleryObserver.observe(gallerySection);
+      }
+
+      const constSection = document.getElementById('constellation-section');
+      if (constSection) {
+        const constObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !constellationActive) {
+              initConstellation();
+            }
+          });
+        }, { threshold: 0.2 });
+        constObserver.observe(constSection);
+      }
+
+      const finalSection = document.getElementById('final-section');
+      if (finalSection) {
+        const finalObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !finalActive) {
+              initFinal();
+            }
+          });
+        }, { threshold: 0.2 });
+        finalObserver.observe(finalSection);
+      }
+    });
+
+    // ========== TRATAMENTO DE RESIZE ==========
+    window.addEventListener('resize', function() {
+      if (constellationActive) {
+        constellationCanvas.width = document.getElementById('constellation-section').clientWidth;
+        constellationCanvas.height = document.getElementById('constellation-section').clientHeight;
+      }
+      if (finalActive) {
+        finalCanvas.width = document.getElementById('final-section').clientWidth;
+        finalCanvas.height = document.getElementById('final-section').clientHeight;
+      }
+    });
+
+  })();
+  </script>
+</body>
+</html>
